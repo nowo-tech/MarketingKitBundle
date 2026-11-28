@@ -37,7 +37,7 @@ There is no separate executable spec language (for example Gherkin); Spec Kit sp
 
 ## Bundle functional scope
 
-**Goal:** Install and configure marketing tools (GTM, GA4, Meta Pixel, LinkedIn, TikTok, Hotjar, Clarity, custom) via YAML and/or Doctrine, with CookieConsent-compatible gating. Symfony 7.4|8.x, PHP 8.2–8.5.
+**Goal:** Install and configure marketing tools (GTM, GA4, Meta Pixel, LinkedIn, TikTok, Hotjar, Clarity, custom) via YAML and/or Doctrine, with CookieConsent-compatible gating. Symfony 7.4|8.x, PHP 8.2–8.6.
 
 **In scope**
 
