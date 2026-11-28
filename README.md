@@ -62,7 +62,7 @@ composer require nowo-tech/cookie-consent-bundle
 
 ## Requirements
 
-- PHP >= 8.2, < 8.6
+- PHP >= 8.2, < 8.7
 - Symfony >= 7.4 || >= 8.0
 - Doctrine ORM (for entities / optional DB config)
 - [UiKitBundle](https://github.com/nowo-tech/UiKitBundle) ^2.15 (admin page scaffolds) and [FormKitBundle](https://github.com/nowo-tech/FormKitBundle) ^2.10
@@ -71,7 +71,7 @@ composer require nowo-tech/cookie-consent-bundle
 
 | Version | PHP | Symfony | Status |
 |---------|-----|---------|--------|
-| 1.3.x | >= 8.2, < 8.6 | 7.4 – 8.x | Stable |
+| 1.3.x | >= 8.2, < 8.7 | 7.4 – 8.x | Stable |
 | 1.2.x | >= 8.2, < 8.6 | 7.4 – 8.x | Maintenance |
 | 1.1.x | >= 8.2, < 8.6 | 7.4 – 8.x | Maintenance |
 | 1.0.x | >= 8.2, < 8.6 | 7.4 – 8.x | Maintained |
