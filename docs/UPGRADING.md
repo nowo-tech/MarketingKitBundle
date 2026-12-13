@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 2.0.1](#to-201)
 - [To 2.0.0](#to-200)
   - [Before you upgrade](#before-you-upgrade)
   - [The private entity manager is the only mode](#the-private-entity-manager-is-the-only-mode)
@@ -54,6 +55,14 @@
   - [From nothing to 1.0.0](#from-nothing-to-100)
 
 ## Unreleased
+
+## To 2.0.1
+
+From **2.0.0**:
+
+```bash
+composer update nowo-tech/marketing-kit-bundle
+```
 
 ## To 2.0.0
 
