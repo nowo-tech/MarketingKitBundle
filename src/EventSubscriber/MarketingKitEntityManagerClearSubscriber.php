@@ -567,6 +567,7 @@ final class MarketingKitEntityManagerClearSubscriber implements EventSubscriberI
             }
         }
         foreach ($popped as $started) {
+            // @igor-ignore - Unit-of-work stack: only removes the ended request and those nested in it.
             unset($this->requests[$started]);
         }
         // @igor-ignore - Frames restored at the end of the enclosing request (no request data).
