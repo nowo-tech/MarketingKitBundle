@@ -27,6 +27,7 @@ use Nowo\TransactionDoctrine\PrivateManager\PrivateManagerRegistry;
 use Nowo\TransactionDoctrine\Symfony\Conflict\ConflictResponsePolicy;
 use Nowo\TransactionDoctrine\WriteUnit\CommitLedger;
 use Nowo\TransactionDoctrine\WriteUnit\Dbal\CommitTrackingMiddleware;
+use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\Argument\IteratorArgument;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -41,6 +42,7 @@ use Symfony\Component\HttpKernel\KernelEvents;
 use function array_key_exists;
 use function array_keys;
 use function is_array;
+use function is_bool;
 use function is_string;
 use function ltrim;
 use function sprintf;
@@ -188,6 +190,8 @@ final class NowoMarketingKitExtension extends Extension implements PrependExtens
         $configuration = new BundleConfiguration();
         $config        = $this->processConfiguration($configuration, $configs);
 
+        self::assertLiteralBooleans(['security.allow_unauthenticated' => $config['security']['allow_unauthenticated']]);
+
         $loader = new YamlFileLoader($container, new FileLocator(__DIR__ . '/../Resources/config'));
         $loader->load('services.yaml');
 
@@ -210,8 +214,8 @@ final class NowoMarketingKitExtension extends Extension implements PrependExtens
         $container->setParameter('nowo_marketing_kit.security.access_roles', $config['security']['access_roles']);
         $container->setParameter('nowo_marketing_kit.security.access_checker', $config['security']['access_checker']);
         $container->setParameter('nowo_marketing_kit.security.allow_unauthenticated', $config['security']['allow_unauthenticated']);
-        $container->setParameter('nowo_marketing_kit.security.allow_custom_html', (bool) ($config['security']['allow_custom_html'] ?? false));
-        $container->setParameter('nowo_marketing_kit.security.allow_required_trackers', (bool) ($config['security']['allow_required_trackers'] ?? false));
+        $container->setParameter('nowo_marketing_kit.security.allow_custom_html', $config['security']['allow_custom_html']);
+        $container->setParameter('nowo_marketing_kit.security.allow_required_trackers', $config['security']['allow_required_trackers']);
         $container->setParameter('nowo_marketing_kit.security.csp_nonce_attribute', $config['security']['csp_nonce_attribute'] ?? null);
         $container->setParameter('nowo_marketing_kit.web_ui.enabled', $config['web_ui']['enabled']);
         $container->setParameter('nowo_marketing_kit.web_ui.path_prefix', $config['web_ui']['path_prefix']);
@@ -384,6 +388,21 @@ final class NowoMarketingKitExtension extends Extension implements PrependExtens
             ->addTag('kernel.event_listener', ['event' => KernelEvents::EXCEPTION, 'method' => 'onException', 'priority' => MarketingToolConflictListener::PRIORITY]));
     }
 
+    /**
+     * Switches that decide what the container holds: an environment variable is a placeholder string here, so its value is
+     * not known.
+     *
+     * @param array<string, mixed> $switches path below the root key => processed value
+     */
+    private static function assertLiteralBooleans(array $switches): void
+    {
+        foreach ($switches as $path => $value) {
+            if (!is_bool($value)) {
+                throw new InvalidConfigurationException(sprintf('"%s.%s" must be a literal true or false (or a %%parameter%% that holds one): it is read while the container is built, so an environment variable such as "%%env(bool:NAME)%%" cannot change it. To set it per environment, use when@<env> or config/packages/<env>/.', BundleConfiguration::ALIAS, $path));
+            }
+        }
+    }
+
     public function getAlias(): string
     {
         return BundleConfiguration::ALIAS;
@@ -394,7 +413,7 @@ final class NowoMarketingKitExtension extends Extension implements PrependExtens
      */
     private function registerAccessChecker(ContainerBuilder $container, array $security): void
     {
-        if ($security['allow_unauthenticated']) {
+        if ($security['allow_unauthenticated'] === true) {
             $accessCheckerId = 'nowo_marketing_kit.access_checker.allow_all';
             $container->setDefinition($accessCheckerId, new Definition(AllowAllMarketingKitAccessChecker::class));
             $container->setAlias(MarketingKitAccessCheckerInterface::class, $accessCheckerId);

@@ -47,6 +47,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **`security.allow_unauthenticated` takes a literal value.** It chooses the access checker while the container is
+  built, so the value of an environment variable (`%env(bool:NAME)%`) was not taken into account. The build now stops
+  with a message that names the option. A literal, or a `%parameter%` that holds a literal, works as before. See
+  [UPGRADING](UPGRADING.md#unreleased).
+- **`security.allow_custom_html` and `security.allow_required_trackers` as an environment variable** follow it at run
+  time. Before, they counted as `true`.
+- **`web_ui.enabled` as an environment variable** no longer skips the build check for form CSRF protection.
+
 ## [2.0.1] - 2026-12-13
 
 ### Changed
