@@ -14,13 +14,14 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
  * Every mutation of the admin UI (tool form, seed, import YAML, toggle, delete) relies on Symfony's form CSRF
  * extension: without it a CSRF-only form is valid with no token at all. A host that disables
  * `framework.form.csrf_protection` (or has no CSRF token manager) would silently turn those checks off, so the
- * container refuses to compile instead.
+ * container refuses to compile instead. Only a literal `web_ui.enabled: false` skips the check: the value of an
+ * environment variable is not known here.
  */
 final class CsrfProtectionPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->hasParameter('nowo_marketing_kit.web_ui.enabled') || $container->getParameter('nowo_marketing_kit.web_ui.enabled') !== true) {
+        if (!$container->hasParameter('nowo_marketing_kit.web_ui.enabled') || $container->getParameter('nowo_marketing_kit.web_ui.enabled') === false) {
             return;
         }
 

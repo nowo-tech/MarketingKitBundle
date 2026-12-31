@@ -56,11 +56,11 @@ nowo_marketing_kit:
 | `respect_cookie_consent` | bool | `true` | Require `Cookie_Category_{category}=true` before rendering |
 | `security.access_roles` | list<string> | `['ROLE_ADMIN']` | Roles allowed to open the admin CRUD (any of them). **An empty list denies everyone.** Prefer a dedicated role: the admin can publish site-wide JavaScript (see [SECURITY](SECURITY.md#threat-model)) |
 | `security.access_checker` | string\|null | `null` | Optional service id implementing `MarketingKitAccessCheckerInterface` |
-| `security.allow_unauthenticated` | bool | `false` | Demo/dev only bypass for admin access; never enable in production |
-| `security.allow_custom_html` | bool | `false` | Render `custom` snippets. While `false` the admin refuses to save custom HTML |
-| `security.allow_required_trackers` | bool | `false` | Allow built-in trackers (every type but `custom`) in the `required` category, which bypasses the consent gate. While `false` the config / admin reject it and such database rows are gated as `marketing` |
+| `security.allow_unauthenticated` | bool | `false` | Demo/dev only bypass for admin access; never enable in production. Configuration file only, literal `true` or `false`, or a `%parameter%` that holds one: it chooses the access checker while the container is built, so `%env(bool:NAME)%` is refused, also when `access_checker` is set. Use `when@dev` or `config/packages/dev/` to set it per environment. |
+| `security.allow_custom_html` | bool | `false` | Render `custom` snippets. While `false` the admin refuses to save custom HTML. Accepts `%env(bool:NAME)%`, read at run time |
+| `security.allow_required_trackers` | bool | `false` | Allow built-in trackers (every type but `custom`) in the `required` category, which bypasses the consent gate. While `false` the config / admin reject it and such database rows are gated as `marketing`. Accepts `%env(bool:NAME)%`, read at run time, except for the trackers in `profiles`, which need the literal `true` |
 | `security.csp_nonce_attribute` | string\|null | `null` | Request attribute holding the CSP script nonce; built-in `<script>` tags then get `nonce="…"` (see [SECURITY](SECURITY.md#content-security-policy)) |
-| `web_ui.enabled` | bool | `true` | Admin UI on/off. When `false` the admin routes answer 404 |
+| `web_ui.enabled` | bool | `true` | Admin UI on/off. When `false` the admin routes answer 404. Accepts `%env(bool:NAME)%`, read at run time; the CSRF check of the build then always runs |
 | `web_ui.path_prefix` | string | `/admin/marketing` | URL prefix of the admin pages (must start with `/`, path segments only) |
 | `web_ui.layout_template` | string\|null | `null` | Layout the admin page scaffolds extend. `null` = UiKit `nowo_ui_kit.layouts.admin` (set it once for every Nowo bundle). A host layout must render the UiKit canonical blocks; see [Admin web UI](#admin-web-ui-req-ui-001--req-ui-003) |
 | `web_ui.templates.index` / `.form` | string | bundle templates | Per-page template override: a host template that extends the bundle page and overrides a data block |

@@ -52,6 +52,17 @@ final class CsrfProtectionPassTest extends TestCase
         (new CsrfProtectionPass())->process($this->container(true, $tokenManager, $extension, $enabled));
     }
 
+    /** The value of an environment variable is not known while the container is built: the check stays on. */
+    public function testAVariableInWebUiEnabledDoesNotSkipTheCheck(): void
+    {
+        $container = $this->container(true, enabled: false);
+        $container->setParameter('nowo_marketing_kit.web_ui.enabled', 'env_0123456789abcdef_bool_X_0123456789abcdef0123456789abcdef');
+
+        $this->expectException(LogicException::class);
+        $this->expectExceptionMessage('requires CSRF protection');
+        (new CsrfProtectionPass())->process($container);
+    }
+
     private function container(bool $webUi, bool $tokenManager = true, bool $extension = true, bool $enabled = true): ContainerBuilder
     {
         $container = new ContainerBuilder();

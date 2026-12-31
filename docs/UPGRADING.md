@@ -56,6 +56,42 @@
 
 ## Unreleased
 
+From **2.0.1**. No database schema change. Nothing to do when these options are unset, literals or a `%parameter%` that holds
+a literal: `security.allow_unauthenticated`,
+`security.allow_custom_html`, `security.allow_required_trackers`, `web_ui.enabled`.
+
+**`security.allow_unauthenticated` as an environment variable** (`%env(bool:NAME)%`), directly or through a parameter: the
+build now stops with `"nowo_marketing_kit.security.allow_unauthenticated" must be a literal true or false`. The option counted as
+`true` whatever the variable said, also when `security.access_checker` was set: everybody who reached the admin pages could change
+the tools and snippets of your site.
+Remove the option, or write the value in the environment that needs it:
+
+```yaml
+when@dev:
+    nowo_marketing_kit:
+        security:
+            allow_unauthenticated: true # local demos only
+```
+
+**Users without the right role get 403 from now on, and visitors go to your login page or get 401.** Check the content that was
+changed in the admin pages while they were open. Clear and warm up the cache of each environment before you deploy.
+
+**These options now follow the variable at run time.** Until now the value was not taken into account, or the build
+stopped with `Environment variables "bool:NAME" are never used`. The variable must exist
+in every environment: if it does not, the page that needs it fails with `Environment variable not found` (error 500). Text that
+is not a boolean counts as `false`.
+
+| Key | Until now, with an environment variable | From now on |
+| --- | --- | --- |
+| `security.allow_custom_html` | `true` | The value of the variable: with `false` stored `custom` snippets are **no longer rendered** and the admin refuses to save them |
+| `security.allow_required_trackers` | `true` in the admin pages and in the output | The value of the variable: with `false` built-in trackers saved in the `required` category **wait for the `marketing` consent** |
+
+A built-in tracker with `category: required` in `profiles` still needs the literal `allow_required_trackers: true`: that check runs
+while the container is built.
+
+**`web_ui.enabled` as an environment variable:** the build now also requires `framework.csrf_protection` and
+`framework.form.csrf_protection` in that case, as with `true`.
+
 ## To 2.0.1
 
 From **2.0.0**:
