@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## Table of contents
 
 - [[Unreleased]](#unreleased)
+- [[2.0.2] - 2026-12-31](#202---2026-12-31)
 - [[2.0.1] - 2026-12-13](#201---2026-12-13)
 - [[2.0.0] - 2026-11-23](#200---2026-11-23)
 - [[1.14.0] - 2026-11-20](#1140---2026-11-20)
@@ -47,12 +48,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.0.2] - 2026-12-31
+
 ### Fixed
 
 - **`security.allow_unauthenticated` takes a literal value.** It chooses the access checker while the container is
   built, so the value of an environment variable (`%env(bool:NAME)%`) was not taken into account. The build now stops
   with a message that names the option. A literal, or a `%parameter%` that holds a literal, works as before. See
-  [UPGRADING](UPGRADING.md#unreleased).
+  [UPGRADING](UPGRADING.md#to-202).
 - **`security.allow_custom_html` and `security.allow_required_trackers` as an environment variable** follow it at run
   time. Before, they counted as `true`.
 - **`web_ui.enabled` as an environment variable** no longer skips the build check for form CSRF protection.
@@ -561,6 +564,7 @@ Allows nowo-tech/ui-kit-bundle 2.x (^1.4 || ^2.2) so hosts can move to UiKit 2.2
 
 - **Worker safety (Igor):** justified `// @igor-ignore` annotations and/or `ResetInterface` / request-scoped fixes so `make igor` passes on package `src/`.
 
+[2.0.2]: https://github.com/nowo-tech/MarketingKitBundle/releases/tag/v2.0.2
 [2.0.1]: https://github.com/nowo-tech/MarketingKitBundle/releases/tag/v2.0.1
 [2.0.0]: https://github.com/nowo-tech/MarketingKitBundle/releases/tag/v2.0.0
 [1.14.0]: https://github.com/nowo-tech/MarketingKitBundle/releases/tag/v1.14.0

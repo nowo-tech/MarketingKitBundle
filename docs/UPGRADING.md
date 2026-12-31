@@ -3,6 +3,7 @@
 ## Table of contents
 
 - [Unreleased](#unreleased)
+- [To 2.0.2](#to-202)
 - [To 2.0.1](#to-201)
 - [To 2.0.0](#to-200)
   - [Before you upgrade](#before-you-upgrade)
@@ -55,6 +56,14 @@
   - [From nothing to 1.0.0](#from-nothing-to-100)
 
 ## Unreleased
+
+## To 2.0.2
+
+From **2.0.1**:
+
+```bash
+composer update nowo-tech/marketing-kit-bundle
+```
 
 From **2.0.1**. No database schema change. Nothing to do when these options are unset, literals or a `%parameter%` that holds
 a literal: `security.allow_unauthenticated`,
